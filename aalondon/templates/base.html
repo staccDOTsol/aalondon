@@ -49,7 +49,6 @@
                 background-color: rgba(0, 0, 0, 0.5);
                 justify-content: center;
                 align-items: center;
-                cursor: pointer;
             }
         
             .modal-content {
@@ -58,10 +57,6 @@
                 border-radius: 8px;
                 box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
                 text-align: center;
-                cursor: default;
-                max-width: 90%;
-                max-height: 90vh;
-                overflow-y: auto;
             }
         
             .btn {
@@ -82,6 +77,16 @@
             .hidden {
                 display: none;
             }
+
+            #cookieModal .modal-content h2 {
+    font-size: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333; /* You can customize this color */
+    line-height: 1.4;
+}
+
         </style>
         
        
@@ -134,14 +139,7 @@
 
             <!-- Main -->
                 <main id="main">
-                    {% block xmas %}
-                    <div class="link-container">
-                        🎄🎄 
-                        Christmas meeting changes 
-                        <a href="/xmas">click here</a>
-                        🎄🎄
-                    </div>
-                    {% endblock %}
+                   
                             {% block content %}{% endblock %}
                   
 
@@ -251,33 +249,22 @@ help other alcoholics to achieve sobriety. </p>
         {% include "footer.html" %}
         
       </footer>
-      <div id="cookieModal" class="modal hidden">
-        <div class="modal-content">
-            <header><h1>FESTIVE SEASON UPDATES</h1></header>
-            
-    <h2>TO GSR & GROUP REPS</h2>
-    <p>
-        Update your meeting opening/closure status during Christmas and New Years on 
-        <a href="https://aa-london.com">aa-london.com</a> and GSO websites, as well as with the London telephone office team.
-    </p>
+     
+    <!-- <div id="cookieModal" class="modal hidden">
+    <div class="modal-content">
 
-    <h2>ALL MEETINGS</h2>
-    <p>
-        Use this online form: 
-        <a href="https://tinyurl.com/xmas-meetings">https://tinyurl.com/xmas-meetings</a>
-    </p>
-    <p>Key details needed:</p>
-    <ul>
-        <li>Days the meeting will be active/inactive</li>
-        <li>Any events/celebrations during this period</li>
-    </ul>
-    <h2><strong>HELP SPREAD THE WORD</strong></h2>
-<p>Please let your contacts in AA know about this by sharing this <a href="{{xmas_flyer.file.url}}">e-flyer</a>.</p>
-<p>Any questions? Get in touch via <a href="mailto:info@aa-london.com">info@aa-london.com</a>.</p>
+        <button id="acceptCookies" class="btn" aria-label="Close modal">
+            Continue to site
+        </button>
 
-            <button id="acceptCookies" class="btn">Close</button>
-        </div>
-    </div>
+        <img src="{% static 'images/winter_blues.jpeg' %}" alt="xmas">
+
+    </div> 
+</div> -->
+    
+
+
+</div>
     
     
         </div>
@@ -298,12 +285,10 @@ help other alcoholics to achieve sobriety. </p>
             {# Override this in templates to add extra javascript #}
         {% endblock %}
        
-          
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const modal = document.getElementById('cookieModal');
                 const acceptButton = document.getElementById('acceptCookies');
-                const modalContent = modal.querySelector('.modal-content');
 
                 // Function to check if a cookie exists
                 function getCookie(name) {
@@ -314,29 +299,17 @@ help other alcoholics to achieve sobriety. </p>
 
                 // Show modal if the cookie is not set
                 if (!getCookie('cookiesAccepted')) {
-                    modal.style.display = 'flex';
+                    modal.style.display = 'flex'; // Show modal as a flexbox
                 }
-
-                // Close modal when clicking outside
-                modal.addEventListener('click', function(e) {
-                    if (e.target === modal) {
-                        document.cookie = "cookiesAccepted=true; path=/; max-age=" + 60 * 60 * 24 * 365;
-                        modal.style.display = 'none';
-                    }
-                });
-
-                // Prevent clicks inside modal content from closing the modal
-                modalContent.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                });
 
                 // Set a cookie and hide the modal when accepted
                 acceptButton.addEventListener('click', function () {
-                    document.cookie = "cookiesAccepted=true; path=/; max-age=" + 60 * 60 * 24 * 365;
+                    document.cookie = "cookiesAccepted=true; path=/; max-age=" + 60 * 60 * 24 * 1;
                     modal.style.display = 'none';
                 });
             });
         </script>
+        
         
         
        

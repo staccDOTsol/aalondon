@@ -1,14 +1,7 @@
-##
-# This playbook deploys the whole app stack
-##
 
-
-- name: apply common configuration to server
+- name: Apply common configuration to server
   hosts: all
+  gather_facts: true
   user: deployer
   roles:
     - common
-
-  
-
-  

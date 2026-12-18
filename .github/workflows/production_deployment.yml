@@ -13,7 +13,7 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        python-version: [3.8]
+        python-version: [3.9]
 
     steps:
       # Step 1: Check out the repository
@@ -42,4 +42,5 @@ jobs:
           ansible-playbook .ansible/production/deploy.yml \
            --private-key=.ansible/production/connect.pem  \
             -u deployer -i .ansible/production/hosts \
-            --vault-password-file ~/.vault_password_file
+            --vault-password-file ~/.vault_password_file \
+            -e "github_token=${{ secrets.GITHUB_TOKEN }} -vvv"
